@@ -2,6 +2,8 @@
 
 The Ribbon editor, the Layout editor and the Form editor of Gridify in one application. The editors come from the package `@gridify/editors`, the library from `@gridify/studio` (both from npm).
 
+[Try it in the browser](https://gridify.dev/designer/) · [Videos about every editor](https://www.youtube.com/playlist?list=PLOONGEy-b9P0) · [Website](https://gridify.dev) · [Tutorials](https://github.com/gridify-softworks/gridify-studio-tutorials) · [npm](https://www.npmjs.com/package/@gridify/editors)
+
 ```
 npm install
 npm start          # http://localhost:4202

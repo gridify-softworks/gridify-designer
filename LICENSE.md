@@ -26,6 +26,8 @@ BY DOWNLOADING, INSTALLING, COPYING, ACCESSING, OR OTHERWISE USING GRIDIFY STUDI
 
 * **"Public Web Application"** means a web-based application freely and publicly accessible over the open Internet without mandatory commercial subscription fees, paywalls, or closed member access controls. A free registration or sign-in that is open to anyone does not by itself make an application non-public. An application that displays advertising, solicits donations, sells goods or services, or is otherwise monetized is not a Public Web Application.
 
+* **"Public Institution"** means a body of the state or of a regional or local government, such as a ministry, a regional authority, or a municipal office, and an organization founded by such a body that serves public, non-commercial purposes and is financed mainly from public budgets, such as a state or municipal school, a public library, or a museum. A company that operates commercially is not a Public Institution, even when it is owned by the state or a municipality (for example a public transport company or a municipal services company).
+
 * **"Internal / Commercial Application"** means any software deployed within a corporate intranet, internal network, private VPN, multi-tenant B2B SaaS platform, or behind paid customer login walls, and any software that generates revenue or serves commercial purposes, regardless of whether its source code is published under an open-source license.
 
 * **"Production Deployment"** means making an application built with the Software available to its intended users, internal or external, or using it in Licensee's operations. Development, test, and demonstration environments used only by Licensee's developers and testers are not Production Deployments.
@@ -44,7 +46,7 @@ BY DOWNLOADING, INSTALLING, COPYING, ACCESSING, OR OTHERWISE USING GRIDIFY STUDI
 
   1. Open-source software projects distributed under an OSI-approved license. This purpose covers the development and the public distribution of such projects. The deployment or use of an application, including an open-source one, by a company or other commercial organization for its internal operations or for commercial purposes is an Internal / Commercial Application and requires a commercial license. An open-source project that uses or includes the Software shall state that the Software is licensed under this Agreement and not under the project's own open-source license.
 
-  2. Non-commercial, educational, academic, and public institutional purposes (such as public libraries, museums, or state schools, including their internal systems and networks), and personal non-commercial projects.
+  2. Non-commercial, educational, academic, and public institutional purposes (the use of the Software by a Public Institution, such as a public library, a museum, a state school, or a municipal office, including its internal systems and networks), and personal non-commercial projects. A supplier that develops, customizes, deploys, or maintains an application for a Public Institution for a fee (a company, a contractor, or a freelancer, as opposed to the Public Institution's own employees) uses the Software for commercial purposes and needs a commercial license under Section 2.2 or 2.3 for its Designated Developers who do that work; the Public Institution's own use and operation of the application remains free under this item.
 
   3. Freely accessible, non-monetized Public Web Applications.
 
@@ -54,7 +56,7 @@ BY DOWNLOADING, INSTALLING, COPYING, ACCESSING, OR OTHERWISE USING GRIDIFY STUDI
 
 * **Term & Revocation:** The Community Edition license remains effective only for as long as Licensee satisfies the qualifying criteria above. Licensor reserves the right to revoke or condition this license if the scope of use is breached or mischaracterized.
 
-* **Restrictions:** The Community Edition may **not** be deployed behind private corporate intranets, closed enterprise workstations, internal business portals, or within commercial revenue-generating SaaS systems without an active commercial license tier. This restriction does not apply to the internal systems of the public institutions under item 2 above.
+* **Restrictions:** The Community Edition may **not** be deployed behind private corporate intranets, closed enterprise workstations, internal business portals, or within commercial revenue-generating SaaS systems without an active commercial license tier. This restriction does not apply to the internal systems of Public Institutions under item 2 above.
 
 #### 2.2 Commercial Pilot License (1-Year Term)
 

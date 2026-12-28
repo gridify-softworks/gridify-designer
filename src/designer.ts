@@ -9,6 +9,9 @@ import {EDITORS, editorById} from './editors-registry';
 /** The part of the address that names the editor: `#editor=ribbon`. */
 const ADDRESS_KEY = 'editor';
 
+/** How long an editor may be on its way (in ms) before the place says so: shorter than that, a message would only flash. */
+const SLOW_AFTER = 300;
+
 /** The editor that the address names (`undefined`: none, or one that does not exist). */
 const editorOfAddress = () => editorById(new URLSearchParams(window.location.hash.slice(1)).get(ADDRESS_KEY));
 
@@ -54,11 +57,11 @@ const FILES_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none
             <grd-dropdown-button grdAppHeaderEnd appearance="flat" icon="designer:files" [label]="files.label()" tooltip="Where the editors open and save the files of a project" [items]="filesItems()" />
         </grd-app-header>
         <div class="stage">
-            @if (editor(); as component) {
-                <ng-container *ngComponentOutlet="component; inputs: {hosted: true, files: files.files(), sample: active().sample}" />
+            @if (editor(); as shown) {
+                <ng-container *ngComponentOutlet="shown.component; inputs: {hosted: true, files: files.files(), sample: shown.sample}" />
             } @else if (failed()) {
                 <div class="message failed" role="alert">The {{ active().title }} could not be loaded. Reload the page.</div>
-            } @else {
+            } @else if (loading()) {
                 <div class="message" role="status">Loading the {{ active().title }}…</div>
             }
         </div>
@@ -68,8 +71,10 @@ export class Designer {
     protected readonly options: GrdToggleOption<string>[] = EDITORS.map(entry => ({value: entry.id, label: entry.title}));
     protected readonly activeId = signal((editorOfAddress() ?? EDITORS[0]).id);
     protected readonly active = computed(() => editorById(this.activeId()) ?? EDITORS[0]);
-    /** The component of the chosen editor, `null` until it is loaded. */
-    protected readonly editor = signal<Type<unknown> | null>(null);
+    /** The editor that is shown: its component and the sample it starts with. The one before stays until the chosen one is loaded; `null` at the start, while a slow one is on its way and after a failure. */
+    protected readonly editor = signal<{readonly component: Type<unknown>; readonly sample: string} | null>(null);
+    /** The chosen editor takes longer than `SLOW_AFTER` to load, so the place says that it is on its way. */
+    protected readonly loading = signal(false);
     /** The chosen editor could not be loaded (the network is gone, or a new version of the application took its file away). */
     protected readonly failed = signal(false);
     /** The files of a project that the editors open and save (off until the user chooses a folder or a server). */
@@ -101,19 +106,28 @@ export class Designer {
         window.addEventListener('hashchange', follow);
         inject(DestroyRef).onDestroy(() => window.removeEventListener('hashchange', follow));
 
-        effect(() => {
+        effect(onCleanup => {
             const entry = this.active();
-            this.editor.set(null);
             this.failed.set(false);
+            // The editor before stays in its place until this one is loaded, so a change between two editors draws nothing in between. Only for a slow one it makes room for the message.
+            const slow = setTimeout(() => {
+                this.editor.set(null);
+                this.loading.set(true);
+            }, SLOW_AFTER);
             // A slow editor that is not wanted any more (the choice was changed before it came) is not shown.
-            entry.load().then(
-                component => {
-                    if (this.active() === entry) this.editor.set(component);
-                },
-                () => {
-                    if (this.active() === entry) this.failed.set(true);
-                }
-            );
+            let wanted = true;
+            onCleanup(() => {
+                wanted = false;
+                clearTimeout(slow);
+            });
+            const settle = (component: Type<unknown> | null): void => {
+                if (!wanted) return;
+                clearTimeout(slow);
+                this.loading.set(false);
+                this.failed.set(component === null);
+                this.editor.set(component && {component, sample: entry.sample});
+            };
+            entry.load().then(settle, () => settle(null));
         });
     }
 
