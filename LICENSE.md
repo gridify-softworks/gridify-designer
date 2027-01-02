@@ -1,6 +1,6 @@
 # GRIDIFY STUDIO SOFTWARE LICENSE AGREEMENT
 
-**Version 1.0 — Effective Date: November 2026**
+**Version 1.1 — Effective Date: January 2027**
 
 **Licensor:** Gridify Softworks s.r.o., Czech Republic
 
@@ -108,7 +108,21 @@ Subject to the timely payment of the applicable license subscription fees specif
 
 **Perpetual Use of Covered Versions:** Every version of the Software released while Licensee's subscription is active remains licensed to Licensee perpetually, also after the subscription ends: Licensee may continue to use such versions to develop, maintain, build, and deploy its applications without time limit, within the capacity of the tier it held. Versions released after the end of the subscription require an active subscription.
 
-**License Key:** For each commercial or pilot license, Licensor issues a license key that identifies the license and covers its Covered Versions. An evaluation key (Section 2.1, item 4) is valid until its stated last day only. Licensee shall use the key only in its own applications covered by the license, and shall not remove, alter, or circumvent the license key check of the Software or the notices it writes.
+**License Key:** For each commercial or pilot license, Licensor issues a license key that identifies the license and covers its Covered Versions. An evaluation key (Section 2.1, item 4) is valid until its stated last day only. Licensee shall use the key only in its own applications covered by the license, including those it develops for its Clients (Section 2.4), and shall not remove, alter, or circumvent the license key check of the Software or the notices it writes.
+
+#### 2.4 Applications Developed for Clients
+
+This Section applies to a Licensee that develops applications for others under a pilot license (Section 2.2) or a commercial license (Section 2.3), such as a software house, an agency, or a freelancer. **"Client"** means the party for which Licensee develops an application.
+
+1. **Who Needs the License:** The license is needed by the party whose developers program with the Software. Licensee develops applications for its Clients under its own license, within the number of its Designated Developers. Such applications count as Licensee's applications for the purposes of this Agreement.
+
+2. **Delivery:** Licensee may deliver such an application to the Client as a finished build and, where they have so agreed, together with the source code of the application itself. The build may contain the runtime code of the Software and the license key of Licensee as parts of the application.
+
+3. **Use by the Client:** The Client may run, host, and use the delivered application and make it available to its users, in production and without time limit. The Client needs no license of its own for that and pays no fee to Licensor. This also applies after the license of Licensee has ended.
+
+4. **Changes by the Client:** A Client whose own developers change or extend the application by programming with the Software needs a commercial license of its own for them, unless its use falls under the Community Edition (Section 2.1). Another supplier that the Client engages for such work needs a license under item 1.
+
+5. **Limits:** The Client receives no right to use the Software outside the delivered application. The source code of the Software itself is never part of a delivery; it remains subject to Section 3.
 
 ### 3. SOURCE CODE ADD-ON & SOURCE CODE ESCROW
 
